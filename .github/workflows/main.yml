@@ -51,7 +51,7 @@ jobs:
           echo "results=$results" >> "$GITHUB_OUTPUT"
       - name: Resultados
         run: |
-          echo "${{ steps.train.outputs.results }}"
+          echo "${{ steps.validation.outputs.results }}"
 
           
         
