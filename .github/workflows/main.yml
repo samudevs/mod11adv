@@ -24,10 +24,10 @@ jobs:
         run: uv sync --all-extras --dev
 
       - name: Ruff (lint)
-        run: uvx run ruff check .
+        run: uvx ruff check .
 
       - name: Ruff (formato)
-        run: uvx run ruff format --check .
+        run: uvx ruff format --check .
 
       - name: Ty (type checking)
-        run: uvx run ty check
+        run: uvx ty check
