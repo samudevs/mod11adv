@@ -7,11 +7,11 @@ from revolutionary_mlops.pipelines.validate_pipeline import run_validation_pipel
 
 
 def _write_csv(rows: list[list[str]]) -> Path:
-   with tempfile.NamedTemporaryFile(
+    with tempfile.NamedTemporaryFile(
         mode="w", suffix=".csv", delete=False, newline=""
     ) as tmp:
         csv.writer(tmp).writerows(rows)
-   return Path(tmp.name)
+    return Path(tmp.name)
 
 
 def _true_rows(n: int) -> list[list[str]]:
