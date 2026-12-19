@@ -36,4 +36,8 @@ jobs:
         run: uv run pytest tests -v
       
       - name: Training
-        run: uv run -m revolutionary_mlops train --train-path data/train.csv --test-path data/test.csv
+        run:  |
+            model_id=$(uv run -m revolutionary_mlops train \
+              --train-path data/train.csv \
+              --test-path data/test.csv)
+            echo "model_id=$model_id" >> "$GITHUB_OUTPUT"
