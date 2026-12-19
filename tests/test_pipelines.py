@@ -7,7 +7,7 @@ from revolutionary_mlops.pipelines.validate_pipeline import run_validation_pipel
 
 
 def _write_csv(rows: list[list[str]]) -> Path:
-    tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".csv", delete=False, newline="")
+    tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".csv", delete=False, newline="") # noqa: SIM115
     csv.writer(tmp).writerows(rows)
     tmp.close()
     return Path(tmp.name)
