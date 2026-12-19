@@ -36,6 +36,7 @@ jobs:
         run: uv run pytest tests -v
       
       - name: Training
+        id: train
         run:  |
             model_id=$(uv run -m revolutionary_mlops train \
               --train-path data/train.csv \
