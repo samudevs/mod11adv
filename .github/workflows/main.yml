@@ -31,3 +31,6 @@ jobs:
 
       - name: Ty (type checking)
         run: uvx ty check
+
+      - name: Tests
+        run: uv run pytest tests -v
