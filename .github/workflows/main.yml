@@ -52,6 +52,7 @@ jobs:
       - name: Comprobar umbral
         if: steps.validation.outputs.results.accuracy < 0.80 || steps.validation.outputs.results.precision < 0.80 || steps.validation.outputs.results.recall < 0.80 
         run: |
+          echo "${{ steps.train.outputs.resuts.accuracy }}"
           echo "::error::Metricas por debajo de 0.80"
           exit 1
 
