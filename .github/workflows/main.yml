@@ -18,10 +18,10 @@ jobs:
           enable-cache: true
 
       - name: Configurar Python
-        run: uvx python install 3.14
+        run: uv python install 3.14
 
       - name: Instalar dependencias
-        run: uvx sync --all-extras --dev
+        run: uv sync --all-extras --dev
 
       - name: Ruff (lint)
         run: uvx run ruff check .
