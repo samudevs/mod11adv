@@ -41,3 +41,7 @@ jobs:
               --train-path data/train.csv \
               --test-path data/test.csv)
             echo "model_id=$model_id" >> "$GITHUB_OUTPUT"
+
+      - name: Usar model_id
+        run: | 
+          echo "Modelo entrenado: ${{ steps.train.outputs.model_id }}"
