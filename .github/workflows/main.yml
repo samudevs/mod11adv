@@ -44,5 +44,12 @@ jobs:
             echo "model_id=$model_id" >> "$GITHUB_OUTPUT"
 
       - name: Validation
-        run: uv run -m revolutionary_mlops validate ${{ steps.train.outputs.model_id }} --validate-path data/validate.csv
+        id: validation
+        run: |
+          results=$(uv run -m revolutionary_mlops validate ${{ steps.train.outputs.model_id }} --validate-path data/validate.csv)
+          echo "model_id=results" >> "$GITHUB_OUTPUT"
+      - name: Resultados
+        run: |
+          echo "${{ steps.validation.outputs.results }}"
+        
         
