@@ -53,6 +53,7 @@ jobs:
         if: steps.validation.outputs.accuracy < 0.80 || steps.validation.outputs.precision < 0.80 || steps.validation.outputs.recall < 0.80 
         run: |
           echo "::error::Metricas por debajo de 0.80"
+          echo "${{ fromJSON(steps.validation.outputs.accuracy) }}"
           exit 1
 
     
