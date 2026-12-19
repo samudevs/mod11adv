@@ -46,7 +46,7 @@ jobs:
       - name: Validation
         id: validation
         run: |
-          uv run -m revolutionary_mlops validate ${{ steps.train.outputs.model_id }} --validate-path data/validate.csv)
+          uv run -m revolutionary_mlops validate ${{ steps.train.outputs.model_id }} --validate-path data/validate.csv
           
         
         
