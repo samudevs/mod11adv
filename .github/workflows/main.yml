@@ -43,6 +43,6 @@ jobs:
               --test-path data/test.csv)
             echo "model_id=$model_id" >> "$GITHUB_OUTPUT"
 
-      - name: Usar model_id
-        run: | 
-          echo "Modelo entrenado: ${{ steps.train.outputs.model_id }}"
+      - name: Validation
+        run: uv run -m revolutionary_mlops validate ${{ steps.train.outputs.model_id }} --validate-path data/validate.csv
+        
