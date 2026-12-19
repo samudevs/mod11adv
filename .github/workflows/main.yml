@@ -50,10 +50,9 @@ jobs:
               --validate-path data/validate.csv)
           echo "results=$results" >> "$GITHUB_OUTPUT"
       - name: Comprobar umbral
-        if: steps.validation.outputs.accuracy < 0.80 || steps.validation.outputs.precision < 0.80 || steps.validation.outputs.recall < 0.80 
+        if: steps.validation.outputs.results.accuracy < 0.80 || steps.validation.outputs.results.precision < 0.80 || steps.validation.outputs.results.recall < 0.80 
         run: |
           echo "::error::Metricas por debajo de 0.80"
-          echo "${{ fromJSON(steps.validation.outputs.accuracy) }}"
           exit 1
 
     
