@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  lint-and-typecheck:
+  complete-workflow:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,3 +34,6 @@ jobs:
 
       - name: Tests
         run: uv run pytest tests -v
+      
+      - name: Training
+        run: uv run -m revolutionary_mlops train --train-path data/train.csv --test-path data/test.csv
