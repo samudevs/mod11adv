@@ -114,9 +114,16 @@ jobs:
           </body>
           </html>
           EOF
-      
-      - name: Ver contenido de site
-        run: ls -la site
+
+      - name: Guardar histórico en el repo
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/history.csv
+          git commit -m "Histórico del modelo ${{ steps.train.outputs.model_id }}"
+          git pull --rebase
+          git push
    
       - name: Subir página
         uses: actions/upload-pages-artifact@v3
