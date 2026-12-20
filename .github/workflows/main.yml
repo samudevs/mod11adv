@@ -95,6 +95,9 @@ jobs:
           </body>
           </html>
           EOF
+
+      - name: Ver contenido de site
+        run: ls -la site
       
       - uses: actions/upload-artifact@v4
         with:
