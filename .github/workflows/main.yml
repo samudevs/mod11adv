@@ -82,11 +82,6 @@ jobs:
           mv tmp.json results/history.json
           
       - name: Generar página
-        env:
-          MODEL_ID: ${{ steps.train.outputs.model_id }}
-          ACCURACY: ${{ steps.validation.outputs.accuracy }}
-          PRECISION: ${{ steps.validation.outputs.precision }}
-          RECALL: ${{ steps.validation.outputs.recall }}
         run: |
           mkdir -p site
           cat > site/index.html <<EOF
@@ -96,21 +91,24 @@ jobs:
             <meta charset="utf-8">
             <title>Entrenamientos</title>
             <style>
-              body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; }
+              body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; }
               table { border-collapse: collapse; width: 100%; }
               td, th { border: 1px solid #ccc; padding: .5rem; text-align: left; }
             </style>
           </head>
           <body>
-            <h1>Último entrenamiento</h1>
-            <table>
-              <tr><th>Modelo</th><td>$MODEL_ID</td></tr>
-              <tr><th>Fecha</th><td>$(date -u +%Y-%m-%d\ %H:%M\ UTC)</td></tr>
-              <tr><th>Commit</th><td>${GITHUB_SHA::7}</td></tr>
-              <tr><th>Accuracy</th><td>$ACCURACY</td></tr>
-              <tr><th>Precision</th><td>$PRECISION</td></tr>
-              <tr><th>Recall</th><td>$RECALL</td></tr>
+            <h1>Histórico de entrenamientos</h1>
+            <table id="tabla">
+              <tr><th>Fecha (UTC)</th><th>Modelo</th><th>Commit</th><th>Accuracy</th><th>Precision</th><th>Recall</th></tr>
             </table>
+            <script>
+              var data = $(cat results/history.json);
+              var filas = data.reverse().map(function (r) {
+                return "<tr><td>" + r.fecha + "</td><td>" + r.model_id + "</td><td>" + r.commit +
+                       "</td><td>" + r.accuracy + "</td><td>" + r.precision + "</td><td>" + r.recall + "</td></tr>";
+              }).join("");
+              document.getElementById("tabla").innerHTML += filas;
+            </script>
           </body>
           </html>
           EOF
