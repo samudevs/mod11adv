@@ -14,5 +14,13 @@
     "accuracy": 0.9300,
     "precision": 1.0000,
     "recall": 0.9300
+  },
+  {
+    "fecha": "2026-12-20 23:16",
+    "model_id": "MODEL_0.8795854021278559",
+    "commit": "5f2a37a",
+    "accuracy": 0.8400,
+    "precision": 1.0000,
+    "recall": 0.8400
   }
 ]
