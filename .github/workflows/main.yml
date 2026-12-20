@@ -62,6 +62,25 @@ jobs:
           #echo "::error::Metricas por debajo de 0.80"
           #exit 1
 
+      - name: Añadir al histórico
+        env:
+          MODEL_ID: ${{ steps.train.outputs.model_id }}
+          ACCURACY: ${{ steps.validation.outputs.accuracy }}
+          PRECISION: ${{ steps.validation.outputs.precision }}
+          RECALL: ${{ steps.validation.outputs.recall }}
+        run: |
+          mkdir -p results
+          [ -f results/history.json ] || echo '[]' > results/history.json
+          jq --arg fecha "$(date -u +'%Y-%m-%d %H:%M')" \
+             --arg model_id "$MODEL_ID" \
+             --arg commit "${GITHUB_SHA::7}" \
+             --argjson accuracy "$ACCURACY" \
+             --argjson precision "$PRECISION" \
+             --argjson recall "$RECALL" \
+             '. + [{fecha: $fecha, model_id: $model_id, commit: $commit, accuracy: $accuracy, precision: $precision, recall: $recall}]' \
+             results/history.json > tmp.json
+          mv tmp.json results/history.json
+          
       - name: Generar página
         env:
           MODEL_ID: ${{ steps.train.outputs.model_id }}
