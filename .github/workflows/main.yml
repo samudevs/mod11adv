@@ -56,6 +56,45 @@ jobs:
           echo "::error::Metricas por debajo de 0.80"
           exit 1
 
+      - name: Generar página
+        env:
+          MODEL_ID: ${{ steps.train.outputs.model_id }}
+          ACCURACY: ${{ steps.validation.outputs.accuracy }}
+          PRECISION: ${{ steps.validation.outputs.precision }}
+          RECALL: ${{ steps.validation.outputs.recall }}
+        run: |
+          mkdir -p site
+          cat > site/index.html <<EOF
+          <!doctype html>
+          <html lang="es">
+          <head>
+            <meta charset="utf-8">
+            <title>Entrenamientos</title>
+            <style>
+              body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; }
+              table { border-collapse: collapse; width: 100%; }
+              td, th { border: 1px solid #ccc; padding: .5rem; text-align: left; }
+            </style>
+          </head>
+          <body>
+            <h1>Último entrenamiento</h1>
+            <table>
+              <tr><th>Modelo</th><td>$MODEL_ID</td></tr>
+              <tr><th>Fecha</th><td>$(date -u +%Y-%m-%d\ %H:%M\ UTC)</td></tr>
+              <tr><th>Commit</th><td>${GITHUB_SHA::7}</td></tr>
+              <tr><th>Accuracy</th><td>$ACCURACY</td></tr>
+              <tr><th>Precision</th><td>$PRECISION</td></tr>
+              <tr><th>Recall</th><td>$RECALL</td></tr>
+            </table>
+          </body>
+          </html>
+          EOF
+      
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site
+
     
       
      
