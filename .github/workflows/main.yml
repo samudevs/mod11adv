@@ -55,6 +55,7 @@ jobs:
           results=$(uv run -m revolutionary_mlops validate ${{ steps.train.outputs.model_id }} \
               --validate-path data/validate.csv)
           echo "results=$results" >> "$GITHUB_OUTPUT"
+          
       - name: Comprobar umbral
         if: steps.validation.outputs.accuracy < 0.80 || steps.validation.outputs.precision < 0.80 || steps.validation.outputs.recall < 0.80 
         run: |
