@@ -59,8 +59,8 @@ jobs:
         if: steps.validation.outputs.accuracy < 0.80 || steps.validation.outputs.precision < 0.80 || steps.validation.outputs.recall < 0.80 
         run: |
           echo "${{ steps.validation.outputs.accuracy }}"
-          #echo "::error::Metricas por debajo de 0.80"
-          #exit 1
+          echo "::error::Metricas por debajo de 0.80"
+          exit 1
 
       - name: Añadir al histórico
         env:
@@ -129,8 +129,6 @@ jobs:
           path: site
           name: github-pages
 
-          
-          
   deploy-pages:
     needs: complete-workflow
     if: github.ref == 'refs/heads/main'
