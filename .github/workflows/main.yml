@@ -95,14 +95,16 @@ jobs:
           </body>
           </html>
           EOF
-
+      
       - name: Ver contenido de site
         run: ls -la site
-      
-      - uses: actions/upload-artifact@v4
+   
+      - name: Subir página
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: github-pages
           path: site
+          name: github-pages
+
           
           
   deploy-pages:
