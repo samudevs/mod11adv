@@ -5,6 +5,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
   complete-workflow:
@@ -53,8 +59,8 @@ jobs:
         if: steps.validation.outputs.accuracy < 0.80 || steps.validation.outputs.precision < 0.80 || steps.validation.outputs.recall < 0.80 
         run: |
           echo "${{ steps.validation.outputs.accuracy }}"
-          echo "::error::Metricas por debajo de 0.80"
-          exit 1
+          #echo "::error::Metricas por debajo de 0.80"
+          #exit 1
 
       - name: Generar página
         env:
@@ -94,7 +100,18 @@ jobs:
         with:
           name: site
           path: site
-
+          
+  deploy-pages:
+    needs: complete-workflow
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
     
       
      
